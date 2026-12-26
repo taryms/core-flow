@@ -1,0 +1,53 @@
+{
+  "name": "@core-flow/orchestrator",
+  "version": "0.1.0",
+  "description": "Deterministic, zero-boilerplate local-first AI agent orchestration framework with composable pipelines.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "agents",
+    "orchestration",
+    "local-first",
+    "pipelines",
+    "deterministic",
+    "typescript",
+    "esm"
+  ],
+  "homepage": "https://github.com/KULLANICI_ADINIZ/core-flow#readme",
+  "bugs": {
+    "url": "https://github.com/KULLANICI_ADINIZ/core-flow/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KULLANICI_ADINIZ/core-flow.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --input-type=module -e \"import assert from 'node:assert/strict'; import { runPipeline } from './src/index.ts'; const out = await runPipeline('  Hello ', [{ name: 'trim', run: (s) => s.trim().toLowerCase() }]); assert.equal(out, 'hello'); console.log('core-flow test: ok');\"",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
